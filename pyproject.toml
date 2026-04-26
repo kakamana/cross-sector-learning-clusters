@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-clusters"
+version = "0.1.0"
+description = "Cross-Sector Learning Clusters — Louvain on a skill co-occurrence graph + random-walk skill embeddings"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.4",
+  "networkx>=3.2",
+  "python-louvain>=0.16",
+  "matplotlib",
+  "seaborn",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "joblib",
+  "pyarrow",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "mlflow",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
